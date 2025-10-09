@@ -1,52 +1,80 @@
-# Magic Duel
-# Magic Duel ⚔️ - Jogo de Duelo Mágico em C
+# Magic Duel ⚔️ - Jogo Interativo com Hardware em C
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-concluído-green" alt="Status: Concluído">
-  <img src="https://img.shields.io/badge/linguagem-C-blue" alt="Linguagem: C">
-  <img src="https://img.shields.io/badge/paradigma-estruturado-orange" alt="Paradigma: Estruturado">
+  <img src="https://img.shields.io/badge/plataforma-microcontrolador-blue" alt="Plataforma: Microcontrolador">
+  <img src="https://img.shields.io/badge/linguagem-C-purple" alt="Linguagem: C">
 </p>
 
-> **Nota:** Este projeto foi desenvolvido como um exercício prático para aplicar e consolidar conceitos fundamentais da **linguagem C** e da **programação estruturada**, focando na lógica de jogo, manipulação de dados e modularização do código.
+> **Nota:** Este projeto é uma implementação de um jogo de RPG em C que integra **hardware físico**, como sensores e displays, para criar uma experiência de jogo interativa. O desenvolvimento foca na comunicação entre um módulo de controle (as ações do jogador ) e um módulo de console (a lógica do jogo).
 
 ## 📄 Sobre o Projeto
 
-O **Magic Duel** é um jogo de RPG de texto baseado em turnos, onde dois magos se enfrentam em um duelo até que a vida de um deles chegue a zero. O projeto foi desenvolvido inteiramente em **C**, utilizando uma abordagem estruturada para organizar a lógica do jogo, o estado dos personagens e as interações do usuário.
+O **Magic Duel** é um jogo de RPG interativo onde dois magos se enfrentam em um duelo por turnos. **O objetivo de cada jogador é reduzir os pontos de vida do adversário a zero**, utilizando um conjunto de ações mágicas.
 
-O sistema foi projetado com foco na **modularidade**, separando as funcionalidades em diferentes arquivos de cabeçalho (`.h` ) e de implementação (`.c`). Essa organização permite um gerenciamento mais claro do código, facilitando a manutenção e a expansão de novas funcionalidades, como diferentes magias ou mecânicas de jogo.
+Diferente de um jogo tradicional, as ações são executadas a partir de **componentes físicos**, como botões e sensores, e o resultado da batalha é exibido em um **display LCD**.
+
+O projeto foi desenvolvido em **C** para um **microcontrolador**, com uma arquitetura que divide o sistema em duas responsabilidades principais:
+
+1.  **Módulo de Controle (`main.controle`):** Uma unidade de hardware responsável por capturar as ações do jogador. Ele lê os botões de ação e um sensor de temperatura/umidade (DHT) para determinar o tipo e a intensidade das ações.
+2.  **Módulo de Console (`main.console`):** O "cérebro" do jogo. Ele recebe os comandos do módulo de controle, processa a lógica do combate (dano, defesa, turnos) e envia o estado atualizado do jogo para ser exibido no hardware.
+
+Essa arquitetura simula um sistema embarcado real, onde a interface do usuário (hardware) é desacoplada da lógica de processamento.
 
 ---
 
-## ✨ Funcionalidades Principais
+## ✨ Funcionalidades e Mecânicas
 
-*   **Sistema de Turnos:** O jogo alterna o controle entre o Jogador 1 e o Jogador 2.
-*   **Atributos de Personagem:** Cada mago possui pontos de **Vida**, **Mana** e **Defesa**.
-*   **Menu de Ações:** A cada turno, o jogador pode escolher entre três ações estratégicas:
-    1.  **Ataque Normal:** Causa dano direto ao oponente.
-    2.  **Ataque Especial:** Um ataque mais poderoso que consome Mana.
-    3.  **Aumentar Defesa:** Aumenta o atributo de defesa, reduzindo o dano recebido nos próximos ataques.
-*   **Lógica de Combate:** O dano causado é calculado com base no ataque do agressor e na defesa do alvo.
-*   **Gerenciamento de Recursos:** Os jogadores devem gerenciar sua Mana para usar ataques especiais, adicionando uma camada tática ao duelo.
-*   **Feedback em Tempo Real:** O console exibe o status de ambos os jogadores (Vida, Mana, Defesa) após cada ação, mantendo os jogadores informados sobre o estado da partida.
+*   **Controle via Hardware:** As ações do jogador são escolhidas através de botões físicos.
+*   **Ataques Baseados em Sensor (DHT):** A mecânica de ataque utiliza um sensor de temperatura e umidade para criar uma jogabilidade única:
+    *   **Ataque de Fogo:** A força do ataque é determinada pela **temperatura**. O jogador deve aquecer o sensor para causar mais dano.
+    *   **Defesa de Gelo:** A eficácia da defesa é baseada na **umidade**. O jogador deve aumentar a umidade no sensor para fortalecer sua defesa.
+*   **Sistema de Turnos:** O jogo alterna o controle entre os dois jogadores.
+*   **Atributos de Personagem:** Cada mago possui pontos de **Vida** e **Mana**.
+*   **Feedback Visual em LCD:** O status do jogo (Vida, Mana, alertas) é exibido em tempo real em um ou mais displays LCD.
+
+---
+
+## 🎮 Como Jogar: O Menu de Ações
+
+Em seu turno, o jogador utiliza os botões físicos para escolher uma das seguintes ações:
+
+| Ação | Botão | Como Executar | Efeito no Jogo |
+| :--- | :--- | :--- | :--- |
+| 🔥 **Ataque de Fogo** | Botão 1 | Pressione e **aqueça o sensor DHT** (com ar quente, por exemplo). | Causa dano ao oponente. A força do ataque é proporcional à temperatura lida no sensor. |
+| ❄️ **Defesa de Gelo** | Botão 2 | Pressione e **aumente a umidade no sensor DHT** (soprando perto dele). | Aumenta seu atributo de defesa, reduzindo o dano recebido no próximo turno. |
+| ⚡ **Ataque de Raio** | Botão 3 | Apenas pressione o botão. | Causa uma quantidade fixa de dano. A mecânica completa não foi finalizada devido ao prazo do projeto. |
 
 ---
 
 ## 🛠️ Arquitetura e Tecnologias
 
-O projeto foi construído utilizando **C puro**, sem bibliotecas externas, e compilado com **GCC**. A estrutura do código foi organizada de forma modular para separar as responsabilidades.
+O sistema é projetado para rodar em um microcontrolador (como um ESP32 ou Arduino) programado em C.
 
-| Arquivo | Responsabilidade | Conceitos Aplicados |
-| :--- | :--- | :--- |
-| **`main.c`** | Orquestra o fluxo principal do jogo (game loop), inicializa os jogadores e controla os turnos. | `while`, `if/else`, chamadas de função. |
-| **`jogadores.c` / `.h`** | Define a `struct` do jogador e implementa as funções que modificam seus atributos (receber dano, gastar mana, etc.). | `struct`, ponteiros, funções, encapsulamento de dados. |
-| **`funcoes.c` / `.h`** | Contém a lógica central das ações do jogo, como os cálculos de ataque, defesa e a exibição do menu. | Funções, `switch/case`, operadores lógicos e aritméticos. |
-| **`Makefile`** | Automatiza o processo de compilação do projeto, gerenciando as dependências entre os arquivos. | Compilação separada, regras de compilação, automação de build. |
+| Componente | Hardware Utilizado | Responsabilidade | Conceitos Aplicados |
+| :--- | :--- | :--- | :--- |
+| **`main.controle`** | `Microcontrolador`, `Botões`, `Sensor DHT11/22` | Ler as entradas físicas do jogador (botões) e os dados do sensor (temperatura/umidade). Enviar os comandos para o módulo `main.console`. | Leitura de I/O digital, comunicação serial/I2C, leitura de sensores. |
+| **`main.console`** | `Microcontrolador`, `Display LCD 16x2` | Receber os comandos, aplicar a lógica do jogo (cálculo de dano, turnos), gerenciar os `structs` dos jogadores e exibir o status no LCD. | `structs`, ponteiros, `switch/case`, gerenciamento de estado, controle de display. |
+| **`funcoes.c` / `.h`** | N/A | Abstrai as regras de combate e as modificações nos atributos dos jogadores, sendo reutilizado por ambos os módulos. | Modularização, encapsulamento de lógica. |
+| **`Makefile`** | N/A | Automatiza a compilação do firmware para o microcontrolador-alvo. | Compilação cruzada (cross-compilation), gerenciamento de dependências. |
 
 ---
 
-## 🚀 Como Compilar e Executar
+## 🚀 Como Replicar o Projeto
 
-O projeto utiliza um `Makefile` para automatizar a compilação. Certifique-se de ter o `gcc` e o `make` instalados no seu sistema.
+### Montagem do Hardware
+
+*   **Módulo de Controle:**
+    *   1x Microcontrolador
+    *   3x Botões (Push-buttons)
+    *   1x Sensor de Temperatura e Umidade (DHT11 ou DHT22)
+*   **Módulo de Console:**
+    *   1x Microcontrolador
+    *   1x Display LCD I2C 16x2
+
+*A pinagem exata dependerá do microcontrolador escolhido. Conecte os botões a pinos digitais, o sensor DHT a um pino de dados e o display LCD aos pinos I2C (SDA/SCL).*
+
+### Compilação e Upload
 
 1.  Clone o repositório:
     ```bash
@@ -56,15 +84,11 @@ O projeto utiliza um `Makefile` para automatizar a compilação. Certifique-se d
     ```bash
     cd Magic-Duel
     ```
-3.  Execute o comando `make` para compilar o projeto. Ele irá gerar o arquivo executável `magic_duel`.
+3.  Configure o `Makefile` para a sua placa e porta serial.
+4.  Execute `make flash` (ou um comando similar ) para compilar e fazer o upload do firmware.
     ```bash
-    make
+    make flash
     ```
-4.  Inicie o jogo:
-    ```bash
-    ./magic_duel
-    ```
-5.  Siga as instruções no console para jogar.
 
 ---
 
