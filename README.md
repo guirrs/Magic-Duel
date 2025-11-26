@@ -95,3 +95,5 @@ O sistema é projetado para rodar em um microcontrolador (como um ESP32 ou Ardui
 ## 📜 Licença
 
 Este projeto está sob a licença MIT.
+
+O projeto original:  https://github.com/Jvmlins2/ProjetoX
